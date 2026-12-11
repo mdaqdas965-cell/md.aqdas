@@ -6,6 +6,9 @@
 <meta name="theme-color" content="#064e3b">
 <meta name="description" content="Embroidery business billing, worker ledger, challan and design management portal">
 <title>Embroidery Business Portal — ULTRA MAX v7.0</title>
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
+<link rel="apple-touch-icon" href="./icons/icon-192.png">
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
 
@@ -557,6 +560,7 @@
     <div class="header-right">
       <button type="button" class="hdr-pill-btn" onclick="openQuickPartyLookup()">🔍 Quick Hisab</button>
       <button type="button" class="hdr-pill-btn" onclick="openBulkRateModal()">⚡ Bulk Rate</button>
+      <button type="button" class="hdr-pill-btn" id="installAppBtn" onclick="installPortalApp()">📲 Install App</button>
       <button type="button" class="hdr-pill-btn" id="pinLockBtn" onclick="openPinSettingsModal()">🔒 PIN Lock</button>
       <button type="button" class="hdr-pill-btn" onclick="lockPortalNow()">🔑 Lock Now</button>
       <button type="button" class="hdr-pill-btn" id="compactModeBtn" onclick="toggleCompactMode()">⚡ Compact</button>
@@ -1733,6 +1737,42 @@
     t.textContent = msg; t.classList.add('show');
     clearTimeout(t._tm);
     t._tm = setTimeout(() => t.classList.remove('show'), 2200);
+  }
+
+  let deferredInstallPrompt = null;
+  if (window.matchMedia('(display-mode: standalone)').matches) {
+    document.getElementById('installAppBtn').hidden = true;
+  }
+
+  window.addEventListener('beforeinstallprompt', event => {
+    event.preventDefault();
+    deferredInstallPrompt = event;
+  });
+
+  async function installPortalApp() {
+    if (!deferredInstallPrompt) {
+      showToast('Chrome ke ⋮ menu se "Install app" chunein.');
+      return;
+    }
+
+    deferredInstallPrompt.prompt();
+    const { outcome } = await deferredInstallPrompt.userChoice;
+    if (outcome === 'accepted') showToast('App install ho raha hai.');
+    deferredInstallPrompt = null;
+  }
+
+  window.addEventListener('appinstalled', () => {
+    deferredInstallPrompt = null;
+    document.getElementById('installAppBtn').hidden = true;
+    showToast('J A Embroidery install ho gaya.');
+  });
+
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('./service-worker.js').catch(error => {
+        console.error('Service worker registration failed:', error);
+      });
+    });
   }
 
   function updateSaveStatus(state, message) {
