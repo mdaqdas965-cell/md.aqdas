@@ -1,8 +1,8 @@
 # J A Embroidery Portal
 
-The portal is a standalone static site in `index.html`.
+The portal is a standalone static site in `index.html`. The GitHub Actions workflow deploys it to Pages on every push to `main`.
 
-To publish it, open **Settings → Pages** for this repository and select **Deploy from a branch**, branch `main`, folder `/(root)`. After GitHub finishes publishing, the site will be available at:
+The site is available at:
 
 https://mdaqdas965-cell.github.io/md.aqdas/
 
