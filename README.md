@@ -6,4 +6,6 @@ The site is available at:
 
 https://mdaqdas965-cell.github.io/md.aqdas/
 
+Google can discover the site through `robots.txt` and `sitemap.xml`. To request indexing and monitor search results, add the site as a URL-prefix property in Google Search Console, verify ownership, then submit `/md.aqdas/sitemap.xml`.
+
 Customer, worker, and billing data is stored in each visitor's browser and is not shared or synchronized between devices. The PIN lock is not server-side authentication; anyone can open the public website.

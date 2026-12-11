@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://mdaqdas965-cell.github.io/md.aqdas/sitemap.xml
